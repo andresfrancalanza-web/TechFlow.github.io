@@ -1,0 +1,340 @@
+/* Estilos Globales, Paleta de Colores y Tipografía (Objetivo 9) */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #28a745; /* Verde para éxito/compra */
+    --dark-color: #333;
+    --light-color: #f4f4f4;
+    --white-color: #fff;
+    --font: 'Poppins', sans-serif; /* Google Font */
+}
+
+* {
+    /* Modelo de Caja: border-box para evitar desbordamientos */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: var(--font);
+    line-height: 1.6;
+    background-color: var(--light-color);
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+    color: var(--dark-color);
+    transition: color 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+/* HEADER y NAV: Flexbox (Objetivo 9) */
+.main-header {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    padding: 1rem 5%;
+    display: flex; /* Flexbox */
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.nav-list {
+    display: flex; /* Flexbox para la barra de navegación */
+    gap: 1.5rem;
+}
+
+.nav-list a {
+    color: var(--light-color);
+    padding: 0.5rem;
+}
+
+.nav-list a:hover {
+    color: var(--primary-color);
+}
+
+/* Estilos de Sección General */
+section {
+    padding: 4rem 5%; /* Uso de espacios (paddings) */
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    text-align: center; /* Centrado de textos */
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--dark-color);
+}
+
+/* Sección INICIO (Hero Banner) */
+.hero-banner {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1920x600/333/fff?text=Banner+TechFlow');
+    background-size: cover;
+    color: var(--white-color);
+    text-align: center;
+    padding: 8rem 5%;
+}
+
+.hero-banner h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Contenedor de Video Responsivo */
+.video-container {
+    margin-top: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    padding-bottom: 56.25%; /* Ratio 16:9 */
+    height: 0;
+    overflow: hidden; /* Evitar desbordamiento */
+    border-radius: 8px;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Sección PRODUCTOS: Flexbox (Objetivo 11) */
+.product-grid-flex {
+    display: flex; /* Contenedor Flex */
+    flex-wrap: wrap; /* Adaptabilidad/Responsive */
+    justify-content: center; /* Centrado de elementos */
+    gap: 2rem; 
+}
+
+.product-card {
+    background: var(--white-color);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    /* Define el tamaño de cada ítem flex, asegurando un mínimo de 300px y flexibilidad */
+    flex: 1 1 300px; 
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.price {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin: 0.5rem 0;
+}
+
+.btn-buy {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-buy:hover {
+    background-color: #218838;
+}
+
+/* Sección RESEÑAS: CSS Grid (Tarea Opcional) */
+.reviews-section {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.reviews-grid {
+    display: grid; /* Layout Grid */
+    /* 3 columnas de igual ancho para escritorio */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 2rem; 
+}
+
+.review-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--secondary-color);
+}
+
+/* Sección CONTACTO: Formulario y Diseño Adaptativo (Objetivo 10) */
+.contact-section {
+    background-color: var(--white-color);
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%; /* Preparado para ser responsivo */
+    padding: 0.75rem;
+    margin-bottom: 1rem; /* Uso de espacios (margin) */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: var(--font);
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.btn-submit {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #0056b3;
+}
+
+/* FOOTER: 3 Secciones con Flex (Objetivo 12) */
+.main-footer {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    padding: 2rem 5%;
+    display: flex; /* Flexbox para las 3 secciones */
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap; 
+}
+
+.footer-section {
+    flex: 1; /* Distribuye el espacio de forma equitativa */
+    min-width: 150px; 
+}
+
+.footer-section h3, .footer-section h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-section a {
+    color: var(--light-color);
+    display: block;
+    padding: 0.25rem 0;
+}
+
+.footer-section a:hover {
+    color: var(--secondary-color);
+}
+
+.social-links {
+    display: flex; /* Flexbox para los íconos */
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.social-links a {
+    font-size: 1.5rem;
+}
+
+/* ==================================== */
+/* DISEÑO RESPONSIVO: MEDIA QUERIES (Objetivo 10) */
+/* ==================================== */
+
+@media (max-width: 768px) {
+
+    /* HEADER: Adaptación a móvil */
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .main-nav {
+        width: 100%;
+    }
+    
+    .nav-list {
+        margin-top: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%;
+    }
+    
+    .nav-list a {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    /* RESEÑAS: Grid Responsivo */
+    .reviews-grid {
+        /* Pasa a 1 sola columna en pantallas pequeñas */
+        grid-template-columns: 1fr; 
+    }
+
+    /* FOOTER: Disponer verticalmente (< 768px) - Objetivo 12 */
+    .main-footer {
+        flex-direction: column; 
+        text-align: center;
+    }
+
+    .footer-section {
+        margin-bottom: 1.5rem;
+    }
+    
+    .nav-section ul {
+        /* Quitar la alineación izquierda de la lista para centrarla en móvil */
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center; /* Centra los íconos */
+    }
+
+    /* CONTACTO: Formulario responsivo (los campos ya ocupan 100% por diseño) */
+    .contact-form {
+        padding: 1rem; 
+    }
+}
